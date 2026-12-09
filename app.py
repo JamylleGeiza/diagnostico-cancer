@@ -60,8 +60,34 @@ def preencher_com_exemplo_real(colunas):
         st.session_state["exemplo_real_info"] = "Benigno (B)"
 
 
+def traduzir_nome_coluna(coluna):
+    caracteristicas = {
+        "radius": "Raio",
+        "texture": "Textura",
+        "perimeter": "Perímetro",
+        "area": "Área",
+        "smoothness": "Suavidade",
+        "compactness": "Compacidade",
+        "concavity": "Concavidade",
+        "concave points": "Pontos côncavos",
+        "symmetry": "Simetria",
+        "fractal_dimension": "Dimensão fractal",
+    }
+    estatisticas = {
+        "mean": "média",
+        "se": "erro padrão",
+        "worst": "maior valor",
+    }
+
+    nome, separador, estatistica = coluna.rpartition("_")
+    if not separador or nome not in caracteristicas or estatistica not in estatisticas:
+        return coluna
+
+    return f"{caracteristicas[nome]} ({estatisticas[estatistica]})"
+
+
 def main():
-    st.title("Classificador de Tumores de Mama (KNN)")
+    st.title("Classificador de Tumores de Mama")
     st.write(
         "Preencha as 8 variaveis mais importantes selecionadas pela Arvore de Decisao "
         "ou clique no botao abaixo para carregar um exemplo real da base."
@@ -99,13 +125,13 @@ def main():
     for indice, coluna in enumerate(colunas):
         if indice % 2 == 0:
             valor = col_esquerda.number_input(
-                label=coluna,
+                label=traduzir_nome_coluna(coluna),
                 key=coluna,
                 format="%.4f",
             )
         else:
             valor = col_direita.number_input(
-                label=coluna,
+                label=traduzir_nome_coluna(coluna),
                 key=coluna,
                 format="%.4f",
             )
